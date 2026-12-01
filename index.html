@@ -133,6 +133,18 @@
       .case-study li + li { margin-top: 6px; }
       .case-study strong { color: var(--ink); }
       .case-study a { color: var(--signal); }
+      .upstream { border-top: 1px solid var(--line); margin: 0 0 40px; padding-top: 28px; }
+      .upstream__head { align-items: baseline; display: flex; gap: 24px; justify-content: space-between; margin-bottom: 18px; }
+      .upstream__head p { color: var(--muted); margin: 0; max-width: 520px; }
+      .upstream__list { border-top: 1px solid var(--line); list-style: none; margin: 0; padding: 0; }
+      .upstream__item { border-bottom: 1px solid var(--line); display: grid; gap: 6px 28px; grid-template-columns: 220px 1fr; padding: 20px 0; }
+      .upstream__repo { color: var(--signal); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; }
+      .upstream__repo small { color: var(--faint); display: block; font-size: .72rem; letter-spacing: .04em; margin-top: 6px; text-transform: none; }
+      .upstream__item h3 { font-size: 1.08rem; letter-spacing: -.015em; line-height: 1.3; margin: 0 0 6px; }
+      .upstream__item p { color: var(--muted); font-size: .95rem; margin: 0 0 8px; max-width: 70ch; }
+      .upstream__links { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .86rem; }
+      .upstream__links a { color: var(--signal); }
+      .project__stack { color: var(--faint); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: .72rem; letter-spacing: .04em; margin-top: 8px; }
       .work-grid { display: grid; gap: 14px; grid-template-columns: repeat(12, 1fr); }
       .project {
         background: var(--panel);
@@ -185,6 +197,8 @@
         section { padding: 74px 0; }
         .section-head, .contact-row { align-items: start; flex-direction: column; }
         .case-studies { grid-template-columns: 1fr; }
+        .upstream__head { flex-direction: column; gap: 8px; }
+        .upstream__item { grid-template-columns: 1fr; }
         .project, .project--wide { grid-column: span 12; min-height: 285px; }
         .capabilities { grid-template-columns: 1fr 1fr; }
         .capability { border-left: 0; border-top: 1px solid var(--line); min-height: auto; padding: 24px 0; }
@@ -203,6 +217,7 @@
       <a class="brand" href="#top">POSTBLINK<span>.WTF</span></a>
       <nav aria-label="Primary navigation">
         <a href="#work">Selected work</a>
+        <a href="#upstream">Merged PRs</a>
         <a href="#practice">Practice</a>
         <a href="https://github.com/postblink" target="_blank" rel="noreferrer">GitHub ↗</a>
       </nav>
@@ -251,36 +266,101 @@
             <a href="https://github.com/brcly/TuxBox/pull/208" target="_blank" rel="noreferrer">See the merged test and results <span aria-hidden="true">↗</span></a>
           </article>
         </div>
+        <div class="upstream" id="upstream">
+          <div class="upstream__head">
+            <span class="label">Merged upstream</span>
+            <p>12 pull requests merged into five open-source projects run by other people, in 2026.</p>
+          </div>
+          <ol class="upstream__list">
+          <li class="upstream__item">
+            <span class="upstream__repo">TuxBox<small>Rust · 8 merged · Nov 2026</small></span>
+            <div>
+              <h3>D3D12 shader translation and Linux test tooling</h3>
+              <p>Fixed raster pipelines that vkd3d-proton refused when a root signature had several descriptor tables, kept wrapped raw-buffer offsets from losing the GPU on NVIDIA, and made the display checks run on Wayland desktops in a private, cookie-locked Xwayland.</p>
+              <div class="upstream__links">
+                <a href="https://github.com/brcly/TuxBox/pull/168" target="_blank" rel="noreferrer">Descriptor tables (#168) <span aria-hidden="true">↗</span></a>
+                <a href="https://github.com/brcly/TuxBox/pull/37" target="_blank" rel="noreferrer">NVIDIA device loss (#37) <span aria-hidden="true">↗</span></a>
+                <a href="https://github.com/brcly/TuxBox/pull/38" target="_blank" rel="noreferrer">Private Xwayland (#38) <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </li>
+          <li class="upstream__item">
+            <span class="upstream__repo">Hermes Antigravity<small>Python · merged Nov 2026</small></span>
+            <div>
+              <h3>Make Stop cancel an in-flight request</h3>
+              <p>Added a cancellation fence so stopping a request ends its worker, discards late results and keeps retries from replaying it.</p>
+              <div class="upstream__links">
+                <a href="https://github.com/soyelmismo/hermes-antigravity-subscription/pull/46" target="_blank" rel="noreferrer">Pull request #46 <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </li>
+          <li class="upstream__item">
+            <span class="upstream__repo">Next (WoW addon)<small>Lua · merged Nov 2026</small></span>
+            <div>
+              <h3>Optional guide targeting for WoW Forever</h3>
+              <p>Added an opt-in setting that targets the open goals of the current guide step and falls back to normal quest targeting, with localized labels and behavior tests.</p>
+              <div class="upstream__links">
+                <a href="https://github.com/simonjacknine/next/pull/33" target="_blank" rel="noreferrer">Pull request #33 <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </li>
+          <li class="upstream__item">
+            <span class="upstream__repo">NuvioDesktop<small>Kotlin build · merged Jun 2026</small></span>
+            <div>
+              <h3>Make the Linux AppImage launch</h3>
+              <p>The release AppImage had no entry point and failed to start; the build now generates one.</p>
+              <div class="upstream__links">
+                <a href="https://github.com/aelrased/NuvioDesktop/pull/1" target="_blank" rel="noreferrer">Pull request #1 <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </li>
+          <li class="upstream__item">
+            <span class="upstream__repo">FilterForge<small>JavaScript · merged Apr 2026</small></span>
+            <div>
+              <h3>Import grail progress from a link</h3>
+              <p>Added a URL parameter that pre-fills the Holy Grail checklist, so Project Grail users land in the editor with their finds already checked.</p>
+              <div class="upstream__links">
+                <a href="https://github.com/Maaaaaarrk/FilterForge/pull/162" target="_blank" rel="noreferrer">Pull request #162 <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </li>
+          </ol>
+        </div>
         <div class="work-grid">
           <a class="project project--wide" href="https://pd2grail.com" target="_blank" rel="noreferrer">
             <span class="project__number">01</span><span class="project__arrow" aria-hidden="true">↗</span>
             <h3>Project Grail</h3>
             <p>A full-stack progression tracker for Project Diablo II. Built around a real game community and validated through a live league deployment.</p>
             <span class="project__meta">Product / Full-stack system</span>
+            <span class="project__stack">Next.js · React · Prisma · PostgreSQL · Auth.js</span>
           </a>
           <a class="project" href="https://github.com/postblink/Catwalk" target="_blank" rel="noreferrer">
             <span class="project__number">02</span><span class="project__arrow" aria-hidden="true">↗</span>
             <h3>Catwalk</h3>
             <p>An open-source, cross-platform organizer for 3D-print model files—built to make a messy library navigable again.</p>
             <span class="project__meta">Desktop / Workflow tool</span>
+            <span class="project__stack">Rust · Tauri 2 · Svelte 5 · SQLite · Three.js</span>
           </a>
           <a class="project" href="https://www.curseforge.com/wow/addons/kwiktip" target="_blank" rel="noreferrer">
             <span class="project__number">03</span><span class="project__arrow" aria-hidden="true">↗</span>
             <h3>KwikTip</h3>
             <p>A contextual World of Warcraft addon for instance guidance, maintained for the current game and used by players in the wild.</p>
             <span class="project__meta">20K total CurseForge downloads</span>
+            <span class="project__stack">Lua · Retail and WoW Forever editions</span>
           </a>
           <a class="project" href="https://github.com/postblink/kwiktiles-app" target="_blank" rel="noreferrer">
             <span class="project__number">04</span><span class="project__arrow" aria-hidden="true">↗</span>
             <h3>KwikTiles</h3>
             <p>A browser-based grid-level editor for multi-floor maps, semantic tiles, typed actors, generation, and game-engine export paths.</p>
             <span class="project__meta">Developer tool / Game systems</span>
+            <span class="project__stack">JavaScript · HTML · CSS, no framework</span>
           </a>
           <a class="project" href="https://github.com/postblink/kwikshack" target="_blank" rel="noreferrer">
             <span class="project__number">05</span><span class="project__arrow" aria-hidden="true">↗</span>
             <h3>KwikShack</h3>
             <p>A gallery and sharing companion for World of Warcraft housing builds, connecting blueprint codes with browsable player-made work.</p>
             <span class="project__meta">Community product / Web app</span>
+            <span class="project__stack">SvelteKit · Drizzle · SQLite · Lua addon · Docker</span>
           </a>
         </div>
       </section>
