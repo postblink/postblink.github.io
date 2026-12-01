@@ -3,11 +3,11 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Lucas Boyles is an independent software developer building full-stack products, desktop tools, and game systems.">
+    <meta name="description" content="Lucas Boyles is an independent software developer building and maintaining software, troubleshooting user-reported issues, and testing fixes. Based in Iowa and open to remote support and software QA roles.">
     <meta name="theme-color" content="#0b0d12">
     <title>Lucas Boyles — Independent Software Developer</title>
     <meta property="og:title" content="Lucas Boyles — Independent Software Developer">
-    <meta property="og:description" content="Full-stack products, desktop tools, and game systems.">
+    <meta property="og:description" content="Independent software development, technical support, and software QA.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://postblink.wtf/">
     <link rel="canonical" href="https://postblink.wtf/">
@@ -105,13 +105,34 @@
         gap: 12px;
         padding: 14px 0;
       }
-      .now::before { background: var(--signal); border-radius: 99px; box-shadow: 0 0 0 5px rgba(213,255,98,.12); content: ""; height: 8px; width: 8px; }
+      .now::before { background: var(--signal); border-radius: 99px; box-shadow: 0 0 0 5px rgba(213,255,98,.12); content: ""; flex: 0 0 8px; height: 8px; width: 8px; }
       .now span { color: var(--muted); font-size: .88rem; }
 
       section { padding: 110px 0; }
       .section-head { align-items: end; display: flex; gap: 30px; justify-content: space-between; margin-bottom: 38px; }
       h2 { font-size: clamp(2.35rem, 5vw, 4.4rem); letter-spacing: -.06em; line-height: .95; margin: 10px 0 0; }
       .section-intro { color: var(--muted); max-width: 420px; }
+      .case-studies {
+        display: grid;
+        gap: 14px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-bottom: 32px;
+      }
+      .case-study {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        padding: clamp(20px, 3vw, 28px);
+      }
+      .case-study h3 {
+        font-size: clamp(1.25rem, 2.3vw, 1.65rem);
+        letter-spacing: -.035em;
+        line-height: 1.15;
+        margin: 10px 0 14px;
+      }
+      .case-study ul { color: var(--muted); list-style: none; margin: 0 0 16px; padding: 0; }
+      .case-study li + li { margin-top: 6px; }
+      .case-study strong { color: var(--ink); }
+      .case-study a { color: var(--signal); }
       .work-grid { display: grid; gap: 14px; grid-template-columns: repeat(12, 1fr); }
       .project {
         background: var(--panel);
@@ -163,6 +184,7 @@
         .hero { padding-top: 82px; }
         section { padding: 74px 0; }
         .section-head, .contact-row { align-items: start; flex-direction: column; }
+        .case-studies { grid-template-columns: 1fr; }
         .project, .project--wide { grid-column: span 12; min-height: 285px; }
         .capabilities { grid-template-columns: 1fr 1fr; }
         .capability { border-left: 0; border-top: 1px solid var(--line); min-height: auto; padding: 24px 0; }
@@ -190,14 +212,14 @@
       <div class="shell hero">
         <p class="eyebrow">Lucas Boyles / Independent software developer</p>
         <h1>Products,<br>tools &amp; <em>worlds</em>.</h1>
-        <p class="hero-copy">I build useful software across the seams: full-stack web products, desktop tools for real workflows, and systems for games people actually play.</p>
+        <p class="hero-copy">I build and maintain software, troubleshoot user-reported issues, and test fixes before they ship.</p>
         <div class="hero-actions">
           <a class="button" href="#work">See selected work <span aria-hidden="true">↓</span></a>
           <a class="button button--quiet" href="https://www.linkedin.com/in/lucas-boyles-225032275/" target="_blank" rel="noreferrer">Find me on LinkedIn ↗</a>
         </div>
       </div>
 
-      <div class="shell now"><span>Based in Iowa · Open to remote, hybrid, contract, and full-time work</span></div>
+      <div class="shell now"><span>Based in Iowa · Open to full-time remote technical support and software QA roles</span></div>
 
       <section class="shell" id="work">
         <div class="section-head">
@@ -206,6 +228,28 @@
             <h2>Built to be used.</h2>
           </div>
           <p class="section-intro">A small, honest slice of independent work across web products, developer tooling, and game-adjacent systems.</p>
+        </div>
+        <div class="case-studies" role="group" aria-label="Support and QA case studies">
+          <article class="case-study">
+            <span class="label">Technical support / KwikTip</span>
+            <h3>Getting the right tip on screen</h3>
+            <ul>
+              <li><strong>Problem:</strong> A World of Warcraft player reported that the addon kept showing the first boss’s tip.</li>
+              <li><strong>What I did:</strong> I offered a workaround, shipped a fix, then followed up when tips still arrived too late.</li>
+              <li><strong>Result:</strong> I shipped a second update, and the player confirmed the tips worked as expected.</li>
+            </ul>
+            <a href="https://github.com/postblink/KwikTip/issues/1#issuecomment-4017527870" target="_blank" rel="noreferrer">See the player’s confirmation <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="case-study">
+            <span class="label">Software QA / TuxBox</span>
+            <h3>Proving a graphics test catches the bug</h3>
+            <ul>
+              <li><strong>Problem:</strong> A Linux graphics path used by TuxBox lacked a test for a specific rendering case.</li>
+              <li><strong>What I did:</strong> I added a test that checks for the expected drawing result and distinguishes it from a blank output.</li>
+              <li><strong>Result:</strong> It passed on NVIDIA and AMD, failed as expected with the fix disabled on NVIDIA, and was merged upstream.</li>
+            </ul>
+            <a href="https://github.com/brcly/TuxBox/pull/208" target="_blank" rel="noreferrer">See the merged test and results <span aria-hidden="true">↗</span></a>
+          </article>
         </div>
         <div class="work-grid">
           <a class="project project--wide" href="https://pd2grail.com" target="_blank" rel="noreferrer">
@@ -224,7 +268,7 @@
             <span class="project__number">03</span><span class="project__arrow" aria-hidden="true">↗</span>
             <h3>KwikTip</h3>
             <p>A contextual World of Warcraft addon for instance guidance, maintained for the current game and used by players in the wild.</p>
-            <span class="project__meta">18,000+ CurseForge downloads</span>
+            <span class="project__meta">20K total CurseForge downloads</span>
           </a>
           <a class="project" href="https://github.com/postblink/kwiktiles-app" target="_blank" rel="noreferrer">
             <span class="project__number">04</span><span class="project__arrow" aria-hidden="true">↗</span>
@@ -280,9 +324,10 @@
         <p class="label">04 / Contact</p>
         <h2>Have something worth building?</h2>
         <div class="contact-row">
-          <p>I’m open to thoughtful full-time, contract, and collaborative work—especially where product judgment and technical range both matter.</p>
+          <p>I’m looking for full-time remote work in technical support or software QA. I’m also open to contract work.</p>
           <div class="hero-actions">
             <a class="button" href="https://www.linkedin.com/in/lucas-boyles-225032275/" target="_blank" rel="noreferrer">Start on LinkedIn ↗</a>
+            <a class="button button--quiet" href="mailto:lucas@postblink.wtf">Email me</a>
             <a class="button button--quiet" href="https://github.com/postblink" target="_blank" rel="noreferrer">Browse GitHub ↗</a>
           </div>
         </div>
