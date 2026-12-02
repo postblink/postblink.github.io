@@ -1,419 +1,201 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Lucas Boyles is an independent software developer building and maintaining software, troubleshooting user-reported issues, and testing fixes. Based in Iowa and open to remote support and software QA roles.">
-    <meta name="theme-color" content="#0b0d12">
-    <title>Lucas Boyles — Independent Software Developer</title>
-    <meta property="og:title" content="Lucas Boyles — Independent Software Developer">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Lucas Boyles is an independent software developer building and maintaining software, troubleshooting user-reported issues, and testing fixes. Based in Iowa and open to remote support and software QA roles.">
+    <meta name="theme-color" content="#f6f4ee">
+<title>Lucas Boyles · Technical Support &amp; Software QA</title>
+<meta property="og:title" content="Lucas Boyles · Technical Support &amp; Software QA">
     <meta property="og:description" content="Independent software development, technical support, and software QA.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://postblink.wtf/">
     <link rel="canonical" href="https://postblink.wtf/">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b0d12'/%3E%3Cpath d='M12 12h40v40H12z' fill='none' stroke='%23d5ff62' stroke-width='5'/%3E%3Cpath d='M22 20v24m0-24h12q10 0 10 8t-10 8H22' fill='none' stroke='%23f4f3ee' stroke-width='5' stroke-linecap='square'/%3E%3C/svg%3E">
-    <style>
-      :root {
-        --ink: #f4f3ee;
-        --muted: #a9acae;
-        --faint: #6c7077;
-        --night: #0b0d12;
-        --panel: #12151d;
-        --panel-raised: #181c26;
-        --line: rgba(244, 243, 238, .13);
-        --signal: #d5ff62;
-        --signal-dim: #b4d94d;
-        --warm: #f5a65b;
-        --max: 1180px;
-      }
-
-      * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
-      body {
-        margin: 0;
-        color: var(--ink);
-        background: var(--night);
-        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        line-height: 1.55;
-      }
-      body::before {
-        background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
-        background-size: 32px 32px;
-        content: "";
-        inset: 0;
-        mask-image: linear-gradient(to bottom, #000 0%, transparent 68%);
-        opacity: .58;
-        pointer-events: none;
-        position: fixed;
-        z-index: -1;
-      }
-      a { color: inherit; }
-      a:focus-visible { outline: 2px solid var(--signal); outline-offset: 4px; }
-      .shell { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
-      .topbar {
-        align-items: center;
-        border-bottom: 1px solid var(--line);
-        display: flex;
-        justify-content: space-between;
-        min-height: 74px;
-      }
-      .brand { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: .9rem; font-weight: 800; letter-spacing: .04em; text-decoration: none; }
-      .brand span { color: var(--signal); }
-      nav { display: flex; gap: 22px; }
-      nav a { color: var(--muted); font-size: .86rem; text-decoration: none; }
-      nav a:hover { color: var(--signal); }
-
-      .hero { padding: clamp(80px, 13vw, 166px) 0 82px; }
-      .eyebrow, .label {
-        color: var(--signal);
-        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-        font-size: .75rem;
-        font-weight: 800;
-        letter-spacing: .12em;
-        text-transform: uppercase;
-      }
-      h1, h2, h3, p { margin-top: 0; }
-      h1 {
-        font-size: clamp(3.4rem, 9vw, 8.7rem);
-        letter-spacing: -.075em;
-        line-height: .86;
-        margin: 18px 0 28px;
-        max-width: 10ch;
-      }
-      h1 em { color: var(--signal); font-style: normal; }
-      .hero-copy { color: var(--muted); font-size: clamp(1.08rem, 2vw, 1.38rem); max-width: 660px; }
-      .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
-      .button {
-        align-items: center;
-        border: 1px solid var(--signal);
-        display: inline-flex;
-        font-size: .9rem;
-        font-weight: 800;
-        gap: 10px;
-        padding: 12px 17px;
-        text-decoration: none;
-        transition: background .18s ease, color .18s ease, transform .18s ease;
-      }
-      .button:hover { background: var(--signal); color: var(--night); transform: translateY(-2px); }
-      .button--quiet { border-color: var(--line); color: var(--muted); }
-      .button--quiet:hover { background: var(--panel-raised); color: var(--ink); }
-      .now {
-        align-items: center;
-        border-top: 1px solid var(--line);
-        border-bottom: 1px solid var(--line);
-        display: flex;
-        gap: 12px;
-        padding: 14px 0;
-      }
-      .now::before { background: var(--signal); border-radius: 99px; box-shadow: 0 0 0 5px rgba(213,255,98,.12); content: ""; flex: 0 0 8px; height: 8px; width: 8px; }
-      .now span { color: var(--muted); font-size: .88rem; }
-
-      section { padding: 110px 0; }
-      .section-head { align-items: end; display: flex; gap: 30px; justify-content: space-between; margin-bottom: 38px; }
-      h2 { font-size: clamp(2.35rem, 5vw, 4.4rem); letter-spacing: -.06em; line-height: .95; margin: 10px 0 0; }
-      .section-intro { color: var(--muted); max-width: 420px; }
-      .case-studies {
-        display: grid;
-        gap: 14px;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        margin-bottom: 32px;
-      }
-      .case-study {
-        background: var(--panel);
-        border: 1px solid var(--line);
-        padding: clamp(20px, 3vw, 28px);
-      }
-      .case-study h3 {
-        font-size: clamp(1.25rem, 2.3vw, 1.65rem);
-        letter-spacing: -.035em;
-        line-height: 1.15;
-        margin: 10px 0 14px;
-      }
-      .case-study ul { color: var(--muted); list-style: none; margin: 0 0 16px; padding: 0; }
-      .case-study li + li { margin-top: 6px; }
-      .case-study strong { color: var(--ink); }
-      .case-study a { color: var(--signal); }
-      .upstream { border-top: 1px solid var(--line); margin: 0 0 40px; padding-top: 28px; }
-      .upstream__head { align-items: baseline; display: flex; gap: 24px; justify-content: space-between; margin-bottom: 18px; }
-      .upstream__head p { color: var(--muted); margin: 0; max-width: 520px; }
-      .upstream__list { border-top: 1px solid var(--line); list-style: none; margin: 0; padding: 0; }
-      .upstream__item { border-bottom: 1px solid var(--line); display: grid; gap: 6px 28px; grid-template-columns: 220px 1fr; padding: 20px 0; }
-      .upstream__repo { color: var(--signal); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; }
-      .upstream__repo small { color: var(--faint); display: block; font-size: .72rem; letter-spacing: .04em; margin-top: 6px; text-transform: none; }
-      .upstream__item h3 { font-size: 1.08rem; letter-spacing: -.015em; line-height: 1.3; margin: 0 0 6px; }
-      .upstream__item p { color: var(--muted); font-size: .95rem; margin: 0 0 8px; max-width: 70ch; }
-      .upstream__links { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .86rem; }
-      .upstream__links a { color: var(--signal); }
-      .project__stack { color: var(--faint); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: .72rem; letter-spacing: .04em; margin-top: 8px; }
-      .work-grid { display: grid; gap: 14px; grid-template-columns: repeat(12, 1fr); }
-      .project {
-        background: var(--panel);
-        border: 1px solid var(--line);
-        display: flex;
-        flex-direction: column;
-        grid-column: span 6;
-        min-height: 335px;
-        padding: 28px;
-        position: relative;
-        text-decoration: none;
-        transition: background .2s ease, border-color .2s ease, transform .2s ease;
-      }
-      .project:hover { background: var(--panel-raised); border-color: rgba(213,255,98,.65); transform: translateY(-4px); }
-      .project--wide { grid-column: span 12; min-height: 270px; }
-      .project__number { color: var(--faint); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: .78rem; }
-      .project h3 { font-size: clamp(1.65rem, 3vw, 2.5rem); letter-spacing: -.045em; line-height: 1; margin: auto 0 12px; max-width: 13ch; }
-      .project p { color: var(--muted); margin: 0; max-width: 45ch; }
-      .project__meta { color: var(--signal); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: .75rem; letter-spacing: .06em; margin-top: 22px; text-transform: uppercase; }
-      .project__arrow { color: var(--signal); font-size: 1.5rem; position: absolute; right: 26px; top: 20px; }
-
-      .systems { background: var(--panel); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-      .capabilities { display: grid; gap: 0; grid-template-columns: repeat(4, 1fr); }
-      .capability { border-left: 1px solid var(--line); min-height: 250px; padding: 22px; }
-      .capability:first-child { border-left: 0; padding-left: 0; }
-      .capability h3 { font-size: 1.1rem; letter-spacing: -.02em; margin: 28px 0 12px; }
-      .capability p { color: var(--muted); font-size: .93rem; }
-      .capability__index { color: var(--warm); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: .75rem; }
-
-      .approach { display: grid; gap: 50px; grid-template-columns: .8fr 1.2fr; }
-      .approach-copy { color: var(--muted); font-size: 1.08rem; max-width: 34ch; }
-      .principles { border-top: 1px solid var(--line); }
-      .principle { align-items: baseline; border-bottom: 1px solid var(--line); display: grid; gap: 22px; grid-template-columns: 46px 1fr; padding: 20px 0; }
-      .principle span { color: var(--signal); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: .75rem; }
-      .principle p { margin: 0; }
-
-      .contact { border-top: 1px solid var(--line); padding: 110px 0 44px; }
-      .contact h2 { max-width: 12ch; }
-      .contact-row { align-items: end; display: flex; gap: 28px; justify-content: space-between; margin-top: 36px; }
-      .contact-row p { color: var(--muted); margin: 0; max-width: 40ch; }
-      footer { border-top: 1px solid var(--line); color: var(--faint); display: flex; font-size: .78rem; justify-content: space-between; padding: 22px 0 34px; }
-      footer a { text-decoration: none; }
-      footer a:hover { color: var(--signal); }
-
-      @media (max-width: 760px) {
-        .shell { padding: 0 19px; }
-        nav { gap: 14px; }
-        nav a:last-child { display: none; }
-        .hero { padding-top: 82px; }
-        section { padding: 74px 0; }
-        .section-head, .contact-row { align-items: start; flex-direction: column; }
-        .case-studies { grid-template-columns: 1fr; }
-        .upstream__head { flex-direction: column; gap: 8px; }
-        .upstream__item { grid-template-columns: 1fr; }
-        .project, .project--wide { grid-column: span 12; min-height: 285px; }
-        .capabilities { grid-template-columns: 1fr 1fr; }
-        .capability { border-left: 0; border-top: 1px solid var(--line); min-height: auto; padding: 24px 0; }
-        .capability:nth-child(2) { border-top: 0; }
-        .approach { grid-template-columns: 1fr; }
-        footer { flex-direction: column; gap: 6px; }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        html { scroll-behavior: auto; }
-        *, *::before, *::after { transition-duration: .01ms !important; }
-      }
-    </style>
-  </head>
-  <body>
-    <header class="shell topbar">
-      <a class="brand" href="#top">POSTBLINK<span>.WTF</span></a>
-      <nav aria-label="Primary navigation">
-        <a href="#work">Selected work</a>
-        <a href="#upstream">Merged PRs</a>
-        <a href="#practice">Practice</a>
-        <a href="https://github.com/postblink" target="_blank" rel="noreferrer">GitHub ↗</a>
+<style>
+:root{--bg:#f6f4ee;--paper:#fffdf8;--ink:#16181d;--muted:#5d6168;--faint:#8b8f96;--line:rgba(22,24,29,.14);--accent:#2f6b3a;--accent-soft:rgba(47,107,58,.10);--warn:#a8551c;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1013;--paper:#151820;--ink:#f1efe8;--muted:#a4a8ae;--faint:#6e737a;--line:rgba(241,239,232,.13);--accent:#a9e07a;--accent-soft:rgba(169,224,122,.10);--warn:#f0a868}}
+:root[data-theme="dark"]{--bg:#0e1013;--paper:#151820;--ink:#f1efe8;--muted:#a4a8ae;--faint:#6e737a;--line:rgba(241,239,232,.13);--accent:#a9e07a;--accent-soft:rgba(169,224,122,.10);--warn:#f0a868}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;overflow-x:hidden}a{color:inherit}
+</style>
+</head>
+<body>
+<header>
+  <div style="max-width:1080px;margin:0 auto;padding:0 20px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;border-bottom:1px solid var(--line);flex-wrap:wrap">
+      <a href="#top" style="font-family:var(--mono);font-weight:700;font-size:.9rem;letter-spacing:.04em;text-decoration:none">postblink<span style="color:var(--accent)">.wtf</span></a>
+      <nav style="display:flex;gap:18px;font-size:.88rem;color:var(--muted);flex-wrap:wrap">
+        <a href="#tickets" style="text-decoration:none">Case files</a>
+        <a href="#upstream" style="text-decoration:none">Merged PRs</a>
+        <a href="#projects" style="text-decoration:none">Projects</a>
+        <a href="#contact" style="text-decoration:none">Contact</a>
       </nav>
-    </header>
-
-    <main id="top">
-      <div class="shell hero">
-        <p class="eyebrow">Lucas Boyles / Independent software developer</p>
-        <h1>Products,<br>tools &amp; <em>worlds</em>.</h1>
-        <p class="hero-copy">I build and maintain software, troubleshoot user-reported issues, and test fixes before they ship.</p>
-        <div class="hero-actions">
-          <a class="button" href="#work">See selected work <span aria-hidden="true">↓</span></a>
-          <a class="button button--quiet" href="https://www.linkedin.com/in/lucas-boyles-225032275/" target="_blank" rel="noreferrer">Find me on LinkedIn ↗</a>
-        </div>
+    </div>
+    <div id="top" style="padding:72px 0 48px">
+      <p style="display:inline-flex;align-items:center;gap:10px;margin:0 0 22px;font-family:var(--mono);font-size:.78rem;color:var(--accent);background:var(--accent-soft);padding:6px 12px;border-radius:99px"><span style="width:8px;height:8px;border-radius:99px;background:var(--accent);display:inline-block"></span>Available for full-time remote work</p>
+      <h1 style="font-size:clamp(2.6rem,7vw,5.4rem);line-height:.98;letter-spacing:-.045em;margin:0 0 22px;max-width:14ch">I find the bug, fix it, and prove it stays fixed.</h1>
+      <p style="font-size:clamp(1.05rem,2vw,1.3rem);color:var(--muted);max-width:620px;margin:0 0 30px">Lucas Boyles. Technical support and software QA, backed by real shipped code. I build and maintain software, work through user-reported issues, and test fixes before they reach anyone.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a href="#tickets" style="background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;font-size:.92rem;padding:12px 18px;border-radius:8px">See the case files</a>
+        <a href="mailto:lucas@postblink.wtf" style="border:1px solid var(--line);text-decoration:none;font-weight:700;font-size:.92rem;padding:12px 18px;border-radius:8px">Email me</a>
+        <a href="https://www.linkedin.com/in/lucas-boyles-225032275/" style="border:1px solid var(--line);text-decoration:none;font-weight:700;font-size:.92rem;padding:12px 18px;border-radius:8px">LinkedIn</a>
       </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+      <div style="padding:22px 0"><div style="font-size:2.2rem;font-weight:800;letter-spacing:-.04em">12</div><div style="color:var(--muted);font-size:.88rem">PRs merged by other maintainers in 2026</div></div>
+      <div style="padding:22px 0"><div style="font-size:2.2rem;font-weight:800;letter-spacing:-.04em">5</div><div style="color:var(--muted);font-size:.88rem">open-source projects contributed to</div></div>
+      <div style="padding:22px 0"><div style="font-size:2.2rem;font-weight:800;letter-spacing:-.04em">20K</div><div style="color:var(--muted);font-size:.88rem">KwikTip downloads on CurseForge</div></div>
+      <div style="padding:22px 0"><div style="font-size:2.2rem;font-weight:800;letter-spacing:-.04em">Iowa</div><div style="color:var(--muted);font-size:.88rem">US Central time, remote</div></div>
+    </div>
+  </div>
+</header>
 
-      <div class="shell now"><span>Based in Iowa · Open to full-time remote technical support and software QA roles</span></div>
+<style>
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.sec{padding:84px 0}
+.kicker{font-family:var(--mono);font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.sec h2{font-size:clamp(1.9rem,4.4vw,3rem);letter-spacing:-.04em;line-height:1.02;margin:0 0 12px}
+.lede{color:var(--muted);max-width:560px;margin:0 0 36px}
+.tickets{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.ticket{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ticket-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px dashed var(--line);font-family:var(--mono);font-size:.76rem;color:var(--faint)}
+.status{color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:99px;font-weight:700}
+.ticket-body{padding:20px}
+.ticket h3{font-size:1.3rem;letter-spacing:-.025em;line-height:1.2;margin:0 0 16px}
+.steps{list-style:none;margin:0 0 18px;padding:0}
+.steps li{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:.94rem;color:var(--muted)}
+.steps b{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);padding-top:3px}
+.ticket a.proof{font-weight:700;font-size:.9rem;color:var(--accent)}
+@media (max-width:520px){.steps li{grid-template-columns:1fr;gap:2px}}
+</style>
+<section class="sec" id="tickets">
+  <div class="wrap">
+    <p class="kicker">01 / Case files</p>
+    <h2>Two closed tickets, start to finish.</h2>
+    <p class="lede">How I handle a problem, with the public record linked so you can check the outcome yourself.</p>
+    <div class="tickets">
+      <article class="ticket">
+        <div class="ticket-top"><span>SUPPORT · KwikTip</span><span class="status">Resolved</span></div>
+        <div class="ticket-body">
+          <h3>Getting the right tip on screen</h3>
+          <ul class="steps">
+            <li><b>Reported</b><span>A World of Warcraft player said the addon kept showing the first boss's tip.</span></li>
+            <li><b>Worked</b><span>I gave a workaround right away, shipped a fix, then followed up when tips still arrived too late.</span></li>
+            <li><b>Verified</b><span>A second update went out and the player confirmed tips now worked as expected.</span></li>
+          </ul>
+          <a class="proof" href="https://github.com/postblink/KwikTip/issues/1#issuecomment-4017527870">Read the player's confirmation</a>
+        </div>
+      </article>
+      <article class="ticket">
+        <div class="ticket-top"><span>QA · TuxBox</span><span class="status">Merged</span></div>
+        <div class="ticket-body">
+          <h3>Proving a graphics test catches the bug</h3>
+          <ul class="steps">
+            <li><b>Gap</b><span>A Linux graphics path used by TuxBox had no test for a specific rendering case.</span></li>
+            <li><b>Built</b><span>I wrote a test that checks for the expected drawing and tells it apart from blank output.</span></li>
+            <li><b>Verified</b><span>It passed on NVIDIA and AMD, failed as expected with the fix disabled, and was merged upstream.</span></li>
+          </ul>
+          <a class="proof" href="https://github.com/brcly/TuxBox/pull/208">See the merged test and results</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
 
-      <section class="shell" id="work">
-        <div class="section-head">
-          <div>
-            <p class="label">01 / Selected work</p>
-            <h2>Built to be used.</h2>
-          </div>
-          <p class="section-intro">A small, honest slice of independent work across web products, developer tooling, and game-adjacent systems.</p>
-        </div>
-        <div class="case-studies" role="group" aria-label="Support and QA case studies">
-          <article class="case-study">
-            <span class="label">Technical support / KwikTip</span>
-            <h3>Getting the right tip on screen</h3>
-            <ul>
-              <li><strong>Problem:</strong> A World of Warcraft player reported that the addon kept showing the first boss’s tip.</li>
-              <li><strong>What I did:</strong> I offered a workaround, shipped a fix, then followed up when tips still arrived too late.</li>
-              <li><strong>Result:</strong> I shipped a second update, and the player confirmed the tips worked as expected.</li>
-            </ul>
-            <a href="https://github.com/postblink/KwikTip/issues/1#issuecomment-4017527870" target="_blank" rel="noreferrer">See the player’s confirmation <span aria-hidden="true">↗</span></a>
-          </article>
-          <article class="case-study">
-            <span class="label">Software QA / TuxBox</span>
-            <h3>Proving a graphics test catches the bug</h3>
-            <ul>
-              <li><strong>Problem:</strong> A Linux graphics path used by TuxBox lacked a test for a specific rendering case.</li>
-              <li><strong>What I did:</strong> I added a test that checks for the expected drawing result and distinguishes it from a blank output.</li>
-              <li><strong>Result:</strong> It passed on NVIDIA and AMD, failed as expected with the fix disabled on NVIDIA, and was merged upstream.</li>
-            </ul>
-            <a href="https://github.com/brcly/TuxBox/pull/208" target="_blank" rel="noreferrer">See the merged test and results <span aria-hidden="true">↗</span></a>
-          </article>
-        </div>
-        <div class="upstream" id="upstream">
-          <div class="upstream__head">
-            <span class="label">Merged upstream</span>
-            <p>12 pull requests merged into five open-source projects run by other people, in 2026.</p>
-          </div>
-          <ol class="upstream__list">
-          <li class="upstream__item">
-            <span class="upstream__repo">TuxBox<small>Rust · 8 merged · Nov 2026</small></span>
-            <div>
-              <h3>D3D12 shader translation and Linux test tooling</h3>
-              <p>Fixed raster pipelines that vkd3d-proton refused when a root signature had several descriptor tables, kept wrapped raw-buffer offsets from losing the GPU on NVIDIA, and made the display checks run on Wayland desktops in a private, cookie-locked Xwayland.</p>
-              <div class="upstream__links">
-                <a href="https://github.com/brcly/TuxBox/pull/168" target="_blank" rel="noreferrer">Descriptor tables (#168) <span aria-hidden="true">↗</span></a>
-                <a href="https://github.com/brcly/TuxBox/pull/37" target="_blank" rel="noreferrer">NVIDIA device loss (#37) <span aria-hidden="true">↗</span></a>
-                <a href="https://github.com/brcly/TuxBox/pull/38" target="_blank" rel="noreferrer">Private Xwayland (#38) <span aria-hidden="true">↗</span></a>
-              </div>
-            </div>
-          </li>
-          <li class="upstream__item">
-            <span class="upstream__repo">Hermes Antigravity<small>Python · merged Nov 2026</small></span>
-            <div>
-              <h3>Make Stop cancel an in-flight request</h3>
-              <p>Added a cancellation fence so stopping a request ends its worker, discards late results and keeps retries from replaying it.</p>
-              <div class="upstream__links">
-                <a href="https://github.com/soyelmismo/hermes-antigravity-subscription/pull/46" target="_blank" rel="noreferrer">Pull request #46 <span aria-hidden="true">↗</span></a>
-              </div>
-            </div>
-          </li>
-          <li class="upstream__item">
-            <span class="upstream__repo">Next (WoW addon)<small>Lua · merged Nov 2026</small></span>
-            <div>
-              <h3>Optional guide targeting for WoW Forever</h3>
-              <p>Added an opt-in setting that targets the open goals of the current guide step and falls back to normal quest targeting, with localized labels and behavior tests.</p>
-              <div class="upstream__links">
-                <a href="https://github.com/simonjacknine/next/pull/33" target="_blank" rel="noreferrer">Pull request #33 <span aria-hidden="true">↗</span></a>
-              </div>
-            </div>
-          </li>
-          <li class="upstream__item">
-            <span class="upstream__repo">NuvioDesktop<small>Kotlin build · merged Jun 2026</small></span>
-            <div>
-              <h3>Make the Linux AppImage launch</h3>
-              <p>The release AppImage had no entry point and failed to start; the build now generates one.</p>
-              <div class="upstream__links">
-                <a href="https://github.com/aelrased/NuvioDesktop/pull/1" target="_blank" rel="noreferrer">Pull request #1 <span aria-hidden="true">↗</span></a>
-              </div>
-            </div>
-          </li>
-          <li class="upstream__item">
-            <span class="upstream__repo">FilterForge<small>JavaScript · merged Apr 2026</small></span>
-            <div>
-              <h3>Import grail progress from a link</h3>
-              <p>Added a URL parameter that pre-fills the Holy Grail checklist, so Project Grail users land in the editor with their finds already checked.</p>
-              <div class="upstream__links">
-                <a href="https://github.com/Maaaaaarrk/FilterForge/pull/162" target="_blank" rel="noreferrer">Pull request #162 <span aria-hidden="true">↗</span></a>
-              </div>
-            </div>
-          </li>
-          </ol>
-        </div>
-        <div class="work-grid">
-          <a class="project project--wide" href="https://pd2grail.com" target="_blank" rel="noreferrer">
-            <span class="project__number">01</span><span class="project__arrow" aria-hidden="true">↗</span>
-            <h3>Project Grail</h3>
-            <p>A full-stack progression tracker for Project Diablo II. Built around a real game community and validated through a live league deployment.</p>
-            <span class="project__meta">Product / Full-stack system</span>
-            <span class="project__stack">Next.js · React · Prisma · PostgreSQL · Auth.js</span>
-          </a>
-          <a class="project" href="https://github.com/postblink/Catwalk" target="_blank" rel="noreferrer">
-            <span class="project__number">02</span><span class="project__arrow" aria-hidden="true">↗</span>
-            <h3>Catwalk</h3>
-            <p>An open-source, cross-platform organizer for 3D-print model files—built to make a messy library navigable again.</p>
-            <span class="project__meta">Desktop / Workflow tool</span>
-            <span class="project__stack">Rust · Tauri 2 · Svelte 5 · SQLite · Three.js</span>
-          </a>
-          <a class="project" href="https://www.curseforge.com/wow/addons/kwiktip" target="_blank" rel="noreferrer">
-            <span class="project__number">03</span><span class="project__arrow" aria-hidden="true">↗</span>
-            <h3>KwikTip</h3>
-            <p>A contextual World of Warcraft addon for instance guidance, maintained for the current game and used by players in the wild.</p>
-            <span class="project__meta">20K total CurseForge downloads</span>
-            <span class="project__stack">Lua · Retail and WoW Forever editions</span>
-          </a>
-          <a class="project" href="https://github.com/postblink/kwiktiles-app" target="_blank" rel="noreferrer">
-            <span class="project__number">04</span><span class="project__arrow" aria-hidden="true">↗</span>
-            <h3>KwikTiles</h3>
-            <p>A browser-based grid-level editor for multi-floor maps, semantic tiles, typed actors, generation, and game-engine export paths.</p>
-            <span class="project__meta">Developer tool / Game systems</span>
-            <span class="project__stack">JavaScript · HTML · CSS, no framework</span>
-          </a>
-          <a class="project" href="https://github.com/postblink/kwikshack" target="_blank" rel="noreferrer">
-            <span class="project__number">05</span><span class="project__arrow" aria-hidden="true">↗</span>
-            <h3>KwikShack</h3>
-            <p>A gallery and sharing companion for World of Warcraft housing builds, connecting blueprint codes with browsable player-made work.</p>
-            <span class="project__meta">Community product / Web app</span>
-            <span class="project__stack">SvelteKit · Drizzle · SQLite · Lua addon · Docker</span>
-          </a>
-        </div>
-      </section>
+<style>
+.up{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.uplist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.upitem{display:grid;grid-template-columns:200px 1fr;gap:6px 28px;padding:20px 0;border-bottom:1px solid var(--line)}
+.repo{font-family:var(--mono);font-size:.8rem;font-weight:700;color:var(--accent)}
+.repo small{display:block;font-weight:400;color:var(--faint);margin-top:4px}
+.upitem h3{font-size:1.06rem;letter-spacing:-.01em;margin:0 0 6px}
+.upitem p{color:var(--muted);font-size:.94rem;margin:0 0 8px;max-width:68ch}
+.links{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.86rem}
+.links a{color:var(--accent)}
+@media (max-width:700px){.upitem{grid-template-columns:1fr}}
+</style>
+<section class="sec up" id="upstream">
+  <div class="wrap">
+    <p class="kicker">02 / Merged upstream</p>
+    <h2>Code other maintainers chose to ship.</h2>
+    <p class="lede">12 pull requests merged into five open-source projects run by other people, in 2026.</p>
+    <ol class="uplist">
+      <li class="upitem"><span class="repo">TuxBox<small>Rust · 8 merged · Nov 2026</small></span><div><h3>D3D12 shader translation and Linux test tooling</h3><p>Fixed raster pipelines vkd3d-proton refused when a root signature had several descriptor tables, stopped wrapped raw-buffer offsets from losing the GPU on NVIDIA, and made display checks run on Wayland in a private, cookie-locked Xwayland.</p><div class="links"><a href="https://github.com/brcly/TuxBox/pull/168">Descriptor tables (#168)</a><a href="https://github.com/brcly/TuxBox/pull/37">NVIDIA device loss (#37)</a><a href="https://github.com/brcly/TuxBox/pull/38">Private Xwayland (#38)</a></div></div></li>
+      <li class="upitem"><span class="repo">Hermes Antigravity<small>Python · Nov 2026</small></span><div><h3>Make Stop cancel an in-flight request</h3><p>Added a cancellation fence so stopping a request ends its worker, discards late results and keeps retries from replaying it.</p><div class="links"><a href="https://github.com/soyelmismo/hermes-antigravity-subscription/pull/46">Pull request #46</a></div></div></li>
+      <li class="upitem"><span class="repo">Next (WoW addon)<small>Lua · Nov 2026</small></span><div><h3>Optional guide targeting for WoW Forever</h3><p>An opt-in setting that targets the current guide step's open goals and falls back to normal quest targeting, with localized labels and behavior tests.</p><div class="links"><a href="https://github.com/simonjacknine/next/pull/33">Pull request #33</a></div></div></li>
+      <li class="upitem"><span class="repo">NuvioDesktop<small>Kotlin build · Jun 2026</small></span><div><h3>Make the Linux AppImage launch</h3><p>The release AppImage had no entry point and failed to start. The build now generates one.</p><div class="links"><a href="https://github.com/aelrased/NuvioDesktop/pull/1">Pull request #1</a></div></div></li>
+      <li class="upitem"><span class="repo">FilterForge<small>JavaScript · Apr 2026</small></span><div><h3>Import grail progress from a link</h3><p>A URL parameter that pre-fills the Holy Grail checklist, so Project Grail users land in the editor with their finds already checked.</p><div class="links"><a href="https://github.com/Maaaaaarrk/FilterForge/pull/162">Pull request #162</a></div></div></li>
+    </ol>
+  </div>
+</section>
 
-      <section class="systems" id="practice">
-        <div class="shell">
-          <div class="section-head">
-            <div>
-              <p class="label">02 / Practice</p>
-              <h2>Range with a center.</h2>
-            </div>
-            <p class="section-intro">The mediums shift. The recurring job is making complicated things understandable, dependable, and satisfying to use.</p>
-          </div>
-          <div class="capabilities">
-            <article class="capability"><span class="capability__index">A</span><h3>Full-stack products</h3><p>Web applications, databases, CMS work, storefronts, product galleries, and the operational details around them.</p></article>
-            <article class="capability"><span class="capability__index">B</span><h3>Desktop &amp; dev tools</h3><p>Purpose-built software for organizing work, compressing repetitive steps, and making complex data feel manageable.</p></article>
-            <article class="capability"><span class="capability__index">C</span><h3>Game systems</h3><p>Tools, data, UX, and technical systems that respect both the people building the game and the people playing it.</p></article>
-            <article class="capability"><span class="capability__index">D</span><h3>Self-hosted operations</h3><p>Local AI infrastructure, Docker services, automation, and practical deployments with fewer unnecessary moving parts.</p></article>
-          </div>
-        </div>
-      </section>
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.proj{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px;text-decoration:none}
+.proj.feature{grid-column:1/-1}
+.proj .tag{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:28px}
+.proj h3{font-size:1.5rem;letter-spacing:-.035em;margin:auto 0 8px}
+.proj p{color:var(--muted);font-size:.94rem;margin:0 0 14px;max-width:56ch}
+.proj .stack{font-family:var(--mono);font-size:.74rem;color:var(--faint)}
+</style>
+<section class="sec" id="projects">
+  <div class="wrap">
+    <p class="kicker">03 / Projects</p>
+    <h2>Things I build and keep running.</h2>
+    <p class="lede">Independent work across web products, desktop tools and game communities, each with real users or a public repo.</p>
+    <div class="grid">
+      <a class="proj feature" href="https://pd2grail.com"><span class="tag">Full-stack product · Live</span><h3>Project Grail</h3><p>A progression tracker for Project Diablo II, built around a real game community and proven through a live league deployment.</p><span class="stack">Next.js · React · Prisma · PostgreSQL · Auth.js</span></a>
+      <a class="proj" href="https://www.curseforge.com/wow/addons/kwiktip"><span class="tag">WoW addon · 20K downloads</span><h3>KwikTip</h3><p>Contextual instance guidance for World of Warcraft, maintained for the current game and used by players in the wild.</p><span class="stack">Lua · Retail and WoW Forever</span></a>
+      <a class="proj" href="https://github.com/postblink/Catwalk"><span class="tag">Desktop tool · Open source</span><h3>Catwalk</h3><p>A cross-platform organizer for 3D-print model files, built to make a messy library navigable again.</p><span class="stack">Rust · Tauri 2 · Svelte 5 · SQLite · Three.js</span></a>
+      <a class="proj" href="https://github.com/postblink/kwikshack"><span class="tag">Community web app</span><h3>KwikShack</h3><p>A gallery and sharing companion for WoW housing builds, connecting blueprint codes with player-made work.</p><span class="stack">SvelteKit · Drizzle · SQLite · Lua · Docker</span></a>
+      <a class="proj" href="https://github.com/postblink/kwiktiles-app"><span class="tag">Developer tool</span><h3>KwikTiles</h3><p>A browser-based grid editor for multi-floor maps, semantic tiles, typed actors and game-engine export.</p><span class="stack">JavaScript · HTML · CSS, no framework</span></a>
+    </div>
+  </div>
+</section>
 
-      <section class="shell">
-        <div class="approach">
-          <div>
-            <p class="label">03 / How I work</p>
-            <h2>Make the useful thing.</h2>
-          </div>
-          <div>
-            <p class="approach-copy">I prefer concrete requirements to theater, durable systems to clever detours, and software that earns the right to grow.</p>
-            <div class="principles">
-              <div class="principle"><span>01</span><p>Start with the workflow and the real constraint—not a fashionable architecture.</p></div>
-              <div class="principle"><span>02</span><p>Keep the system legible: clear boundaries, useful names, and fewer surprises for whoever maintains it next.</p></div>
-              <div class="principle"><span>03</span><p>Ship a working core, learn from its use, then add complexity only when it has paid for itself.</p></div>
-            </div>
-          </div>
-        </div>
-      </section>
+<style>
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0;border-top:1px solid var(--line)}
+.how div{padding:22px 22px 22px 0;border-bottom:1px solid var(--line)}
+.how span{font-family:var(--mono);font-size:.74rem;color:var(--warn)}
+.how h3{font-size:1.08rem;margin:14px 0 8px}
+.how p{color:var(--muted);font-size:.93rem;margin:0}
+</style>
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker">04 / How I work</p>
+    <h2>What you can expect on a ticket.</h2>
+    <div class="how" style="margin-top:28px">
+      <div><span>01</span><h3>Reproduce first</h3><p>I confirm the problem on my side before I change anything, so the fix answers the real report.</p></div>
+      <div><span>02</span><h3>Unblock the person</h3><p>A workaround goes out early, while the proper fix is still being built and tested.</p></div>
+      <div><span>03</span><h3>Prove the fix</h3><p>A good test fails without the fix and passes with it. I check both before I call it done.</p></div>
+      <div><span>04</span><h3>Close the loop</h3><p>I follow up until the person who reported it says it works.</p></div>
+    </div>
+  </div>
+</section>
 
-      <section class="shell contact">
-        <p class="label">04 / Contact</p>
-        <h2>Have something worth building?</h2>
-        <div class="contact-row">
-          <p>I’m looking for full-time remote work in technical support or software QA. I’m also open to contract work.</p>
-          <div class="hero-actions">
-            <a class="button" href="https://www.linkedin.com/in/lucas-boyles-225032275/" target="_blank" rel="noreferrer">Start on LinkedIn ↗</a>
-            <a class="button button--quiet" href="mailto:lucas@postblink.wtf">Email me</a>
-            <a class="button button--quiet" href="https://github.com/postblink" target="_blank" rel="noreferrer">Browse GitHub ↗</a>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="shell"><span>© Lucas Boyles</span><span>postblink.wtf / Iowa, USA</span></footer>
-  </body>
+<style>
+.contact{background:var(--ink);color:var(--bg)}
+.contact .kicker{color:var(--accent)}
+.contact p.body{opacity:.75;max-width:520px;margin:0 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.cta a{text-decoration:none;font-weight:700;font-size:.92rem;padding:12px 18px;border-radius:8px;border:1px solid currentColor}
+.cta a.primary{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:24px 0 36px;font-size:.8rem;color:var(--faint)}
+</style>
+<section class="sec contact" id="contact">
+  <div class="wrap">
+    <p class="kicker">05 / Contact</p>
+    <h2>Need someone who closes tickets properly?</h2>
+    <p class="body">I'm looking for full-time remote work in technical support or software QA, and I'm open to contract work too.</p>
+    <div class="cta">
+      <a class="primary" href="mailto:lucas@postblink.wtf">Email me</a>
+      <a href="https://www.linkedin.com/in/lucas-boyles-225032275/">LinkedIn</a>
+      <a href="https://github.com/postblink">GitHub</a>
+    </div>
+  </div>
+</section>
+<div class="wrap">
+  <footer><span>© Lucas Boyles</span><span>postblink.wtf · Iowa, USA</span></footer>
+</div>
+</body>
 </html>
