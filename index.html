@@ -87,15 +87,15 @@
         </div>
       </article>
       <article class="ticket">
-        <div class="ticket-top"><span>QA · TuxBox</span><span class="status">Merged</span></div>
+        <div class="ticket-top"><span>QA · Hermes Antigravity</span><span class="status">Merged</span></div>
         <div class="ticket-body">
-          <h3>Proving a graphics test catches the bug</h3>
+          <h3>Making Stop actually stop the work</h3>
           <ul class="steps">
-            <li><b>Gap</b><span>A Linux graphics path used by TuxBox had no test for a specific rendering case.</span></li>
-            <li><b>Built</b><span>I wrote a test that checks for the expected drawing and tells it apart from blank output.</span></li>
-            <li><b>Verified</b><span>It passed on NVIDIA and AMD, failed as expected with the fix disabled, and was merged upstream.</span></li>
+            <li><b>Found</b><span>Pressing Stop in Hermes could leave an Antigravity request running in the background.</span></li>
+            <li><b>Fixed</b><span>I added cancellation that stops the worker, discards late results, and prevents retries from replaying the request.</span></li>
+            <li><b>Verified</b><span>15 of 17 simulated cases failed before the patch. All 17 passed with the fix, and the maintainer merged it.</span></li>
           </ul>
-          <a class="proof" href="https://github.com/brcly/TuxBox/pull/208">See the merged test and results</a>
+          <a class="proof" href="https://github.com/soyelmismo/hermes-antigravity-subscription/pull/46">See the merged fix and test results</a>
         </div>
       </article>
     </div>
@@ -120,11 +120,11 @@
     <h2>Code other maintainers chose to ship.</h2>
     <p class="lede">12 pull requests merged into five open-source projects run by other people, in 2026.</p>
     <ol class="uplist">
-      <li class="upitem"><span class="repo">TuxBox<small>Rust · 8 merged · Nov 2026</small></span><div><h3>D3D12 shader translation and Linux test tooling</h3><p>Fixed raster pipelines vkd3d-proton refused when a root signature had several descriptor tables, stopped wrapped raw-buffer offsets from losing the GPU on NVIDIA, and made display checks run on Wayland in a private, cookie-locked Xwayland.</p><div class="links"><a href="https://github.com/brcly/TuxBox/pull/168">Descriptor tables (#168)</a><a href="https://github.com/brcly/TuxBox/pull/37">NVIDIA device loss (#37)</a><a href="https://github.com/brcly/TuxBox/pull/38">Private Xwayland (#38)</a></div></div></li>
       <li class="upitem"><span class="repo">Hermes Antigravity<small>Python · Nov 2026</small></span><div><h3>Make Stop cancel an in-flight request</h3><p>Added a cancellation fence so stopping a request ends its worker, discards late results and keeps retries from replaying it.</p><div class="links"><a href="https://github.com/soyelmismo/hermes-antigravity-subscription/pull/46">Pull request #46</a></div></div></li>
       <li class="upitem"><span class="repo">Next (WoW addon)<small>Lua · Nov 2026</small></span><div><h3>Optional guide targeting for WoW Forever</h3><p>An opt-in setting that targets the current guide step's open goals and falls back to normal quest targeting, with localized labels and behavior tests.</p><div class="links"><a href="https://github.com/simonjacknine/next/pull/33">Pull request #33</a></div></div></li>
-      <li class="upitem"><span class="repo">NuvioDesktop<small>Kotlin build · Jun 2026</small></span><div><h3>Make the Linux AppImage launch</h3><p>The release AppImage had no entry point and failed to start. The build now generates one.</p><div class="links"><a href="https://github.com/aelrased/NuvioDesktop/pull/1">Pull request #1</a></div></div></li>
+      <li class="upitem"><span class="repo">NuvioDesktop<small>Kotlin build · Jun 2026</small></span><div><h3>Make the Linux AppImage launch</h3><p>I traced the release AppImage startup failure to a missing entry point, then verified the rebuilt package launched normally.</p><div class="links"><a href="https://github.com/aelrased/NuvioDesktop/pull/1">Pull request #1</a></div></div></li>
       <li class="upitem"><span class="repo">FilterForge<small>JavaScript · Apr 2026</small></span><div><h3>Import grail progress from a link</h3><p>A URL parameter that pre-fills the Holy Grail checklist, so Project Grail users land in the editor with their finds already checked.</p><div class="links"><a href="https://github.com/Maaaaaarrk/FilterForge/pull/162">Pull request #162</a></div></div></li>
+      <li class="upitem"><span class="repo">TuxBox<small>Rust · 8 merged · Nov 2026</small></span><div><h3>Linux graphics regression testing</h3><p>Added a regression test that passed on NVIDIA and AMD and failed with the fix disabled. The upstream pull requests are no longer publicly accessible.</p></div></li>
     </ol>
   </div>
 </section>
