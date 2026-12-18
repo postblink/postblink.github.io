@@ -1,0 +1,41 @@
+name: Link check
+
+# Checks the links on the portfolio homepage. Runs on PRs, on pushes to
+# main, weekly (links rot without code changes), and on demand. Read-only;
+# it doesn't touch the Pages deployment.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "23 14 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: links-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  links:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      # Only the hand-maintained homepage is checked; the older Publii pages
+      # aren't linked from it. 403/429/999 are accepted because CurseForge,
+      # LinkedIn and similar sites answer bots with those codes.
+      - name: Check homepage links
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: >-
+            --no-progress
+            --max-retries 2
+            --accept 200,204,206,403,429,999
+            index.html
+          fail: true
